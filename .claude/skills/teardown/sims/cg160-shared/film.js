@@ -4,7 +4,6 @@
 // 4,800 rpm, walks round to the side, takes the engine apart and puts it back together. Every beat comes from
 // ../cg160-film/timeline.json, which the score reads too. A pure function of t.
 import TL from '../cg160-film/timeline.json';
-import {runSim} from '../kit/runtime.js';
 import {CAMS, createConsole, RPM_MAX} from './console.js';
 import {CAM_Y, CHAIN_Z, layers, ROCK_Y, SCALE} from './engine.js';
 import {E, piston, psi} from './kin.js';
@@ -226,10 +225,13 @@ export function makeConsoleFrame(ui, st) {
   };
 }
 
+// capture --config with {"quality": "draft"}: no AO, 2x MSAA, a 2048 shadow map; several times faster on a
+// software renderer, for previews where no GPU is at hand
 export function makeFilm() {
-  return async ({canvas, capture}) => {
+  return async ({cfg, canvas, capture}) => {
     const st = createStage({canvas});
     const resize = () => st.resize(1600, 900, capture ? devicePixelRatio || 1 : Math.min(devicePixelRatio || 1, 2));
+    if (cfg?.quality === 'draft') st.setQuality({samples: 2, ao: false, shadow: 2048});
     resize();
     const ui = createConsole(document.getElementById('app'));
     const cursorAt = makeCursor(ui);
@@ -250,5 +252,3 @@ export function makeFilm() {
     };
   };
 }
-
-export const run = () => runSim(DEFAULTS, makeFilm());

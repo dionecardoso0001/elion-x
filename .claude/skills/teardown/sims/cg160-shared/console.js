@@ -159,7 +159,7 @@ export function createConsole(app) {
   add(`<div class="cp mu" style="position:absolute;left:0;right:0;top:795px;text-align:center;font-weight:500"><span style="color:${C.ink}">CICLO DE 4 TEMPOS</span> &nbsp;— &nbsp;720° DE VIRABREQUIM</div>`);
   const strip = add(`<svg style="position:absolute;left:590px;top:815px" width="420" height="34"></svg>`);
   add(`<div class="cp mu" style="position:absolute;left:0;right:0;top:852px;text-align:center;font-weight:500">UMA COMBUSTÃO A CADA DUAS VOLTAS DO VIRABREQUIM</div>`);
-  add(`<div class="cp" style="position:absolute;left:0;right:0;top:874px;text-align:center;font-weight:500;color:${C.faint}">ARRASTE PARA GIRAR &nbsp;·&nbsp; ROLE PARA ZOOM &nbsp;·&nbsp; H OCULTA O PAINEL &nbsp;·&nbsp; D DESMONTA</div>`);
+  add(`<div class="cp" style="position:absolute;left:0;right:0;top:874px;text-align:center;font-weight:500;color:${C.faint}">ARRASTE PARA GIRAR &nbsp;·&nbsp; ROLE PARA ZOOM &nbsp;·&nbsp; H OCULTA O PAINEL &nbsp;·&nbsp; D DESMONTA &nbsp;·&nbsp; MODELO EDUCACIONAL, SEM AFILIAÇÃO COM A HONDA</div>`);
 
   // ------------------------------------------------------------ callouts, the pointer
   const callSvg = add(`<svg data-callouts style="position:absolute;inset:0;overflow:visible" width="1600" height="900"></svg>`);

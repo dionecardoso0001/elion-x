@@ -25,7 +25,7 @@ const PLAYS = [1 / 160, 1 / 80, 1 / 40, 1 / 20, 1 / 10, 1 / 4, 1];
 const playText = (p) => (p >= 1 ? '1× VELOC.' : `1 / ${Math.round(1 / p)} VELOC.`);
 
 const CSS = (top) => `
-html,body{background:#ecedef;overflow:hidden}
+html,body{background:var(--page-bg,#ecedef);overflow:hidden}
 #app{position:absolute!important;inset:auto!important;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
 #gl{touch-action:none;cursor:grab}
 #gl.drag{cursor:grabbing}
