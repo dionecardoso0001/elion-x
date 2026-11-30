@@ -48,8 +48,15 @@ server/
 vite.config.js
 avatar-test.html
 
-# Ferramental local do editor/agente
-.claude/
+# Ferramental local do editor/agente — tudo ignorado, EXCETO a skill teardown
+# (versionada de propósito para estar disponível nas sessões em nuvem do Claude Code)
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/teardown/
+
+# Saídas da skill teardown (HTML, frames, MP4, WAV) — geradas, nunca versionar
+teardown-out/
 
 # Backups do proprio codigo — dois server.js no repositorio confundem quem le,
 # e o backup carrega uma copia velha do prompt de persona (dados pessoais)
